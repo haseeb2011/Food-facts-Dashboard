@@ -21,7 +21,8 @@ NUTRISCORE_PALETTE = {
     'C': '#FECB02',
     'D': '#EE8100',
     'E': '#E63E11',
-    'UNKNOWN': '#64748B'
+    'UNKNOWN': '#64748B',
+    'Unknown': '#64748B'
 }
 
 # Official NOVA colors
@@ -182,7 +183,8 @@ def plot_sugar_vs_calories_scatter(df):
     fig, ax = create_figure()
     
     # Filter valid data and sample for scatter plot performance if large
-    plot_df = df[(df['sugars_100g'] > 0) | (df['energy-kcal_100g'] > 0)]
+    plot_df = df[(df['sugars_100g'] > 0) | (df['energy-kcal_100g'] > 0)].copy()
+    plot_df['nutriscore_grade'] = plot_df['nutriscore_grade'].astype(str)
     if len(plot_df) > 2000:
         plot_df = plot_df.sample(2000, random_state=42)
         
@@ -209,7 +211,8 @@ def plot_salt_boxplot(df):
     fig, ax = create_figure()
     
     # Exclude unknown grades for boxplot clarity
-    plot_df = df[df['nutriscore_grade'] != 'UNKNOWN']
+    plot_df = df[df['nutriscore_grade'].isin(['A', 'B', 'C', 'D', 'E'])].copy()
+    plot_df['nutriscore_grade'] = plot_df['nutriscore_grade'].astype(str)
     
     # Exclude outliers above 5g of salt for better visual range if salt values are high
     max_salt = plot_df['salt_100g'].quantile(0.99)
@@ -337,7 +340,8 @@ def plot_protein_violin(df):
     fig, ax = create_figure()
     
     # Filter valid data
-    plot_df = df[(df['nutriscore_grade'] != 'UNKNOWN')]
+    plot_df = df[df['nutriscore_grade'].isin(['A', 'B', 'C', 'D', 'E'])].copy()
+    plot_df['nutriscore_grade'] = plot_df['nutriscore_grade'].astype(str)
     
     # Exclude extreme outliers for better resolution (proteins > 40g/100g)
     plot_df = plot_df[plot_df['proteins_100g'] <= 40.0]

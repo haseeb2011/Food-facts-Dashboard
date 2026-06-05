@@ -70,7 +70,7 @@ def load_and_clean_data(file_path="data/en.openfoodfacts.org.products.csv.gz", n
     df['nutriscore_grade'] = df['nutriscore_grade'].fillna("Unknown").str.upper().str.strip()
     # Map any strange values
     valid_grades = {'A', 'B', 'C', 'D', 'E'}
-    df['nutriscore_grade'] = df['nutriscore_grade'].apply(lambda x: x if x in valid_grades else "Unknown")
+    df['nutriscore_grade'] = df['nutriscore_grade'].apply(lambda x: x if x in valid_grades else "UNKNOWN").astype(object)
     
     # 6. Clean nova_group
     # Fill missing with 0 (representing unclassified/unknown)
