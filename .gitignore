@@ -1,0 +1,27 @@
+# Virtual environment
+venv/
+ENV/
+env/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Jupyter Notebooks
+.ipynb_checkpoints/
+
+# Data directory (Crucial: 1.2GB dataset exceeds GitHub's 100MB limit)
+data/
+*.csv.gz
+*.csv
+*.parquet
+*.pkl
+
+# Streamlit local state / secrets (if any)
+.streamlit/secrets.toml
+
+# IDE settings
+.vscode/
+.idea/
