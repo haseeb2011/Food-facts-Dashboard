@@ -24,13 +24,17 @@ COLS_TO_USE = [
 def load_and_clean_data(file_path="data/en.openfoodfacts.org.products.csv.gz", nrows=50000):
     """
     Loads and cleans a subset of the OpenFoodFacts dataset to ensure dashboard responsiveness.
+    Falls back to the official online dataset if local file is not found (e.g. on Streamlit Cloud).
     """
-    if not os.path.exists(file_path):
-        raise FileNotFoundError(f"Dataset not found at {file_path}. Please make sure you have placed the dataset there.")
+    if os.path.exists(file_path):
+        source = file_path
+    else:
+        # Fallback to the official URL to support cloud deployment
+        source = "https://static.openfoodfacts.org/data/en.openfoodfacts.org.products.csv.gz"
     
     # Load dataset using pandas with restricted columns
     df = pd.read_csv(
-        file_path, 
+        source, 
         sep='\t', 
         usecols=COLS_TO_USE, 
         nrows=nrows, 
